@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Risk Register - Self-Hosted Risk Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: #fff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        nav a {
+            color: #6b7280;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: #1f2937;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            color: #cbd5e1;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #1f2937;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: #f3f4f6;
+        }
+
+        /* Section */
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        section.alt {
+            background: #f9fafb;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1f2937;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: #6b7280;
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .grid-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .section.alt .grid-item {
+            background: white;
+        }
+
+        .grid-item h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #1f2937;
+        }
+
+        .grid-item p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Social proof */
+        .badges {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            color: #6b7280;
+        }
+
+        .badge-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Demo/Screenshot Section */
+        .demo-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            margin: 2rem 0;
+        }
+
+        .demo-section h3 {
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+
+        .demo-section p {
+            color: #6b7280;
+            margin-bottom: 1rem;
+        }
+
+        .demo-link {
+            font-size: 1.1rem;
+            color: #3b82f6;
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        /* CTA Callout */
+        .cta-callout {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .cta-callout h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-callout p {
+            color: #dbeafe;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1f2937;
+            color: #f3f4f6;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        footer a {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .details-box {
+            background: #f0f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 4px;
+        }
+
+        .details-box h4 {
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .details-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .details-box li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #374151;
+        }
+
+        .details-box li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .cta-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">🛡️ IT Risk Register</div>
+            <div>
+                <a href="#features">Features</a>
+                <a href="#compliance">Compliance</a>
+                <a href="#demo">Demo</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Production-Grade Risk Management.<br>Built for Your IT Team.</h1>
+            <p>Replace spreadsheets with a self-hosted application. NIST, ISO 27001, CIS, and SOC 2 aligned out of the box.</p>
+
+            <div class="cta-group">
+                <a href="https://risks-demo.jermsmit.com/" class="btn btn-primary">🚀 Explore Live Demo</a>
+                <a href="https://calendly.com/jermalsmith" class="btn btn-secondary">💬 Let's Talk</a>
+            </div>
+
+            <div class="badges">
+                <div class="badge">
+                    <span class="badge-icon">🔒</span>
+                    <span>Self-Hosted</span>
+                </div>
+                <div class="badge">
+                    <span class="badge-icon">✅</span>
+                    <span>NIST CSF 2.0</span>
+                </div>
+                <div class="badge">
+                    <span class="badge-icon">🔐</span>
+                    <span>ISO 27001</span>
+                </div>
+                <div class="badge">
+                    <span class="badge-icon">📊</span>
+                    <span>SOC 2 Type II</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features">
+        <div class="container">
+            <h2>Why IT Teams Love It</h2>
+            <p class="section-subtitle">Purpose-built for small and mid-size IT organizations that need control, visibility, and compliance alignment.</p>
+
+            <div class="grid">
+                <div class="grid-item">
+                    <div class="icon">🛡️</div>
+                    <h3>Complete Control</h3>
+                    <p>Self-hosted means your risk data never leaves your infrastructure. No vendor lock-in. No SaaS surprises.</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon">📊</div>
+                    <h3>Real-Time Visibility</h3>
+                    <p>Interactive dashboards, heat maps, and risk trend analysis. See what matters in seconds, not spreadsheet edits.</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon">📎</div>
+                    <h3>Evidence Collection</h3>
+                    <p>Attach documents, screenshots, and audit logs. Build an immutable evidence trail for compliance reviews.</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon">🔍</div>
+                    <h3>Audit Ready</h3>
+                    <p>Every change is logged. Every risk is versioned. Export to Excel for auditor handoff in seconds.</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon">🚀</div>
+                    <h3>Fast Setup</h3>
+                    <p>Docker Compose deployment in 5 minutes. Bare metal installer for air-gapped environments. No dependencies.</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon">🔑</div>
+                    <h3>Built-In Auth</h3>
+                    <p>Local authentication, OAuth2, SAML SSO. Multi-factor authentication support. Role-based access control.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="compliance" class="alt">
+        <div class="container">
+            <h2>Compliance Frameworks Included</h2>
+            <p class="section-subtitle">Pre-mapped and ready to go. No manual framework alignment needed.</p>
+
+            <div class="grid">
+                <div class="grid-item">
+                    <h3>🏛️ NIST CSF 2.0</h3>
+                    <p>All six functions mapped: GV, ID, PR, DE, RS, RC. Enterprise-grade risk categorization.</p>
+                </div>
+
+                <div class="grid-item">
+                    <h3>🔒 ISO/IEC 27001:2022</h3>
+                    <p>Annex A control alignment. Perfect for ISO certification and audit preparation.</p>
+                </div>
+
+                <div class="grid-item">
+                    <h3>📋 CIS Controls v8</h3>
+                    <p>All 18 controls mapped. Prioritize what matters most to your organization.</p>
+                </div>
+
+                <div class="grid-item">
+                    <h3>🎯 NIST SP 800-53</h3>
+                    <p>Control family references for federal compliance and defense contractors.</p>
+                </div>
+
+                <div class="grid-item">
+                    <h3>✅ SOC 2 Type II</h3>
+                    <p>Trust Services Criteria alignment. Demonstrate control effectiveness to auditors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="demo">
+        <div class="container">
+            <h2>See It In Action</h2>
+            <p class="section-subtitle">Explore our live demo. No signup required.</p>
+
+            <div class="demo-section">
+                <h3>Live Demo Available Now</h3>
+                <p>Browse a pre-loaded risk register with 10 representative IT risks. Explore the dashboard with heat maps and risk distribution charts, dive into individual risks with detailed scoring and evidence attachments, and see how the audit trail captures every change.</p>
+
+                <p style="margin-top: 2rem; margin-bottom: 0.5rem;"><strong>Access the demo:</strong></p>
+                <p class="demo-link"><a href="https://risks-demo.jermsmit.com/" style="color: #3b82f6; text-decoration: none;">https://risks-demo.jermsmit.com/</a></p>
+
+                <p style="margin-top: 1.5rem; font-size: 0.95rem; color: #6b7280;"><strong>No signup required.</strong> Browse read-only access to experience the full interface and capabilities.</p>
+
+                <a href="https://risks-demo.jermsmit.com/" class="btn btn-primary" style="margin-top: 2rem;">Launch Demo →</a>
+            </div>
+
+            <div class="details-box">
+                <h4>What You'll See in the Demo</h4>
+                <ul>
+                    <li><strong>Risk Dashboard:</strong> Heat maps, distribution by level (Critical/High/Medium/Low), risks by IT domain</li>
+                    <li><strong>Risk Register:</strong> 10 sample risks with full details, priorities, owners, and review dates</li>
+                    <li><strong>Risk Details:</strong> Deep dive into individual risks with inherent/residual scoring, control mappings, evidence attachments</li>
+                    <li><strong>Evidence Trail:</strong> See how documents and supporting materials are attached and versioned</li>
+                    <li><strong>Export Ready:</strong> See how risks can be exported to Excel for auditors</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="alt">
+        <div class="container">
+            <h2>How It Works</h2>
+            <p class="section-subtitle">From spreadsheet chaos to production-grade risk management.</p>
+
+            <div class="grid">
+                <div class="grid-item">
+                    <div class="icon">1️⃣</div>
+                    <h3>Deploy Anywhere</h3>
+                    <p><strong>Docker:</strong> Run in production in 5 minutes with Docker Compose. <strong>Bare Metal:</strong> Self-contained installer for air-gapped environments. <strong>Your Infrastructure:</strong> No vendor dependencies.</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon">2️⃣</div>
+                    <h3>Enter Risks Quickly</h3>
+                    <p>Use our intuitive form to capture risks across 32 fields. Auto-calculate risk scores. Align to frameworks automatically. Attach evidence in seconds.</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon">3️⃣</div>
+                    <h3>Monitor & Audit</h3>
+                    <p>Real-time dashboards show your risk landscape. Immutable audit trail tracks every change. Export to Excel for compliance reviews. Schedule reviews and track progress.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="cta-callout">
+                <h3>Interested? Let's Talk</h3>
+                <p>See the live demo first, then let's discuss how this fits your organization's risk management needs.</p>
+                <div class="cta-group">
+                    <a href="https://risks-demo.jermsmit.com/" class="btn btn-secondary">🚀 Explore Demo</a>
+                    <a href="https://calendly.com/jermalsmith" class="btn btn-secondary">💬 Schedule a Call</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 IT Risk Register. All rights reserved.</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">
+                <a href="https://risks-demo.jermsmit.com/">Live Demo</a> | 
+                <a href="https://calendly.com/jermalsmith">Let's Talk</a> | 
+                <a href="mailto:jsmith@jermsmit.com">Email Me</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

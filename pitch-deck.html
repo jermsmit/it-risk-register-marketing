@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Risk Register - Pitch Deck</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #1a1a1a;
+            color: #333;
+            overflow: hidden;
+        }
+
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1a1a1a;
+        }
+
+        .slide {
+            width: 90vw;
+            height: 90vh;
+            max-width: 1200px;
+            max-height: 800px;
+            background: white;
+            border-radius: 12px;
+            padding: 60px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        /* Slide backgrounds */
+        .slide-title {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            justify-content: space-around;
+        }
+
+        .slide-alt {
+            background: #f9fafb;
+        }
+
+        /* Typography */
+        .slide h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .slide.slide-title h1 {
+            color: white;
+        }
+
+        .slide h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #0f172a;
+        }
+
+        .slide h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #0f172a;
+        }
+
+        .slide p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #374151;
+            margin-bottom: 1rem;
+        }
+
+        .slide.slide-title p {
+            color: #cbd5e1;
+            font-size: 1.25rem;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: #64748b;
+            margin-bottom: 2rem;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: #3b82f6;
+            font-weight: 600;
+            margin-bottom: 3rem;
+        }
+
+        /* Grid layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .grid-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .slide.slide-alt .grid-item {
+            background: white;
+        }
+
+        .grid-item h4 {
+            font-size: 1rem;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .grid-item p {
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* Problem list */
+        .problem-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .problem-list li {
+            padding: 0.75rem 0;
+            font-size: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .problem-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Feature list */
+        .feature-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .feature-list li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1rem;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        /* Pillar cards */
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .pillar {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid #3b82f6;
+            text-align: center;
+        }
+
+        .pillar .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .pillar h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #0f172a;
+        }
+
+        .pillar p {
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* Table styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+        }
+
+        table th {
+            background: #0f172a;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        table tr:nth-child(even) {
+            background: #f9fafb;
+        }
+
+        /* Controls */
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem;
+            z-index: 1000;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            background: #3b82f6;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #2563eb;
+        }
+
+        button:disabled {
+            background: #d1d5db;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            font-size: 1rem;
+            color: white;
+            background: rgba(0,0,0,0.5);
+            padding: 10px 15px;
+            border-radius: 6px;
+        }
+
+        /* Keyboard hint */
+        .keyboard-hint {
+            position: fixed;
+            bottom: 20px;
+            right: 30px;
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        @media (max-width: 1024px) {
+            .slide {
+                padding: 40px;
+            }
+
+            .slide h1 {
+                font-size: 2.5rem;
+            }
+
+            .slide h2 {
+                font-size: 2rem;
+            }
+
+            .grid-2, .grid-3, .pillars {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Slide 1: Title -->
+    <div class="slide slide-title active">
+        <div style="text-align: center;">
+            <h1>🛡️ IT Risk Register</h1>
+            <p class="subtitle">Self-Hosted Risk Management for Small & Mid-Size IT Teams</p>
+            <p class="tagline">Production-Grade Compliance. Complete Control. Built for IT.</p>
+        </div>
+        <div style="text-align: center; color: #cbd5e1;">
+            <p style="margin-bottom: 0.5rem;">Explore the live demo:</p>
+            <p style="color: #3b82f6; font-weight: 600;"><u>https://risks-demo.jermsmit.com/</u></p>
+        </div>
+    </div>
+
+    <!-- Slide 2: The Problem -->
+    <div class="slide">
+        <h2>The Problem</h2>
+        <p style="color: #6b7280; font-size: 1.1rem; margin-bottom: 1.5rem;">How IT Teams Currently Manage Risk:</p>
+        <ul class="problem-list">
+            <li><strong>📊 Spreadsheet sprawl:</strong> Risk registers live in Excel with version control nightmares</li>
+            <li><strong>❌ Audit chaos:</strong> No immutable audit trails; changes disappear or are manually tracked</li>
+            <li><strong>🔓 Access control gaps:</strong> Spreadsheets shared via email with no role-based security</li>
+            <li><strong>🔗 No framework alignment:</strong> Manual mapping to NIST, ISO, CIS takes weeks</li>
+            <li><strong>📱 Limited collaboration:</strong> One person editing at a time; no real-time visibility</li>
+            <li><strong>❓ Evidence scattered:</strong> Supporting documents stored in 5 different places</li>
+        </ul>
+        <p style="margin-top: 2rem; color: #dc2626; font-weight: 600;">Result: Risk assessments take weeks. Audits reveal gaps. Compliance is reactive, not proactive.</p>
+    </div>
+
+    <!-- Slide 3: The Solution -->
+    <div class="slide slide-alt">
+        <h2>The Solution</h2>
+        <p style="margin-bottom: 2rem;">A purpose-built application for IT risk management that replaces spreadsheets with production-grade software.</p>
+        <div class="pillars">
+            <div class="pillar">
+                <div class="icon">🛡️</div>
+                <h4>Control</h4>
+                <p>Self-hosted architecture means your risk data never leaves your infrastructure. No vendor lock-in.</p>
+            </div>
+            <div class="pillar">
+                <div class="icon">📊</div>
+                <h4>Visibility</h4>
+                <p>Real-time dashboards, heat maps, and trend analysis. See what matters in seconds.</p>
+            </div>
+            <div class="pillar">
+                <div class="icon">✅</div>
+                <h4>Compliance</h4>
+                <p>Pre-mapped to NIST, ISO 27001, CIS, NIST 800-53, SOC 2. Pass audits confidently.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Core Features -->
+    <div class="slide">
+        <h2>Core Features</h2>
+        <div class="grid-3">
+            <div class="grid-item">
+                <h4>📊 Dashboards</h4>
+                <p>Heat maps, risk distribution, trend analysis, domain breakdown</p>
+            </div>
+            <div class="grid-item">
+                <h4>🔍 32 Risk Fields</h4>
+                <p>Identification, Scoring, Controls, Treatment, Framework, Ownership</p>
+            </div>
+            <div class="grid-item">
+                <h4>📎 Evidence</h4>
+                <p>Attach files, docs, screenshots. Authenticated access & versioning.</p>
+            </div>
+            <div class="grid-item">
+                <h4>🔐 Audit Trail</h4>
+                <p>Immutable log. Every change tracked. Full history preserved.</p>
+            </div>
+            <div class="grid-item">
+                <h4>📤 Excel Export</h4>
+                <p>One-click export for auditors. All data, scoring, metadata included.</p>
+            </div>
+            <div class="grid-item">
+                <h4>🔑 Flexible Auth</h4>
+                <p>Local + OAuth2 + SAML SSO. MFA. Role-based access control.</p>
+            </div>
+            <div class="grid-item">
+                <h4>⚡ Fast Deploy</h4>
+                <p>Docker Compose (5 min). Bare metal installer. Zero dependencies.</p>
+            </div>
+            <div class="grid-item">
+                <h4>🔐 Secure</h4>
+                <p>Bcrypt hashing, JWT tokens, rotating refresh, rate limiting, CSP headers.</p>
+            </div>
+            <div class="grid-item">
+                <h4>🎯 Frameworks</h4>
+                <p>NIST CSF 2.0, ISO 27001, CIS, NIST 800-53, SOC 2. Auto-aligned.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Compliance Frameworks -->
+    <div class="slide slide-alt">
+        <h2>Compliance Frameworks (Pre-Mapped)</h2>
+        <div style="margin-top: 2rem;">
+            <div style="margin-bottom: 1.5rem;">
+                <h4 style="color: #0f172a; margin-bottom: 0.5rem;">🏛️ NIST Cybersecurity Framework (CSF) 2.0</h4>
+                <p>All six functions mapped (GV, ID, PR, DE, RS, RC) for enterprise-grade risk categorization.</p>
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+                <h4 style="color: #0f172a; margin-bottom: 0.5rem;">🔒 ISO/IEC 27001:2022</h4>
+                <p>Annex A controls aligned for ISO certification readiness and audit preparation.</p>
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+                <h4 style="color: #0f172a; margin-bottom: 0.5rem;">📋 CIS Controls v8</h4>
+                <p>All 18 controls mapped to help prioritize what matters most to your organization.</p>
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+                <h4 style="color: #0f172a; margin-bottom: 0.5rem;">🎯 NIST SP 800-53</h4>
+                <p>Control family references for federal compliance and defense contractor requirements.</p>
+            </div>
+            <div>
+                <h4 style="color: #0f172a; margin-bottom: 0.5rem;">✅ SOC 2 Type II</h4>
+                <p>Trust Services Criteria alignment to demonstrate control effectiveness to auditors.</p>
+            </div>
+        </div>
+        <p style="margin-top: 2rem; color: #059669; font-weight: 600;">No manual framework mapping. Risk alignment happens automatically.</p>
+    </div>
+
+    <!-- Slide 6: Target Market -->
+    <div class="slide">
+        <h2>Target Market</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Segment</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Small/Mid IT Teams</strong></td>
+                    <td>50-500 employees, managing own infrastructure, need compliance without enterprise price</td>
+                </tr>
+                <tr>
+                    <td><strong>MSPs</strong></td>
+                    <td>Serve compliance-focused customers; need white-label risk management for client delivery</td>
+                </tr>
+                <tr>
+                    <td><strong>IT Consultancies</strong></td>
+                    <td>Advise on risk management; need tooling to scale assessments across clients</td>
+                </tr>
+                <tr>
+                    <td><strong>Defense Contractors</strong></td>
+                    <td>Require NIST 800-53 alignment; prefer self-hosted for ITAR compliance</td>
+                </tr>
+                <tr>
+                    <td><strong>Healthcare IT</strong></td>
+                    <td>HIPAA compliance focus; self-hosted for data residency requirements</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Slide 7: How to Get Started -->
+    <div class="slide slide-alt">
+        <h2>How to Get Started</h2>
+
+        <h3 style="margin-top: 2rem; color: #0f172a;">Step 1: Explore the Live Demo (Free, No Signup)</h3>
+        <p>Browse a pre-loaded risk register with 10 representative IT risks. See the dashboard with heat maps, dive into individual risks, explore the evidence system, and understand how the audit trail works. No signup required. Read-only access.</p>
+        <p style="color: #3b82f6; font-weight: 600;"><u>https://risks-demo.jermsmit.com/</u></p>
+
+        <h3 style="margin-top: 2rem; color: #0f172a;">Step 2: Let's Talk</h3>
+        <p>After exploring the demo, schedule a call to discuss how this could fit your organization's risk management needs. We'll walk through your use cases and answer any technical questions.</p>
+        <p style="color: #3b82f6; font-weight: 600;"><u>https://calendly.com/jermalsmith</u></p>
+    </div>
+
+    <!-- Slide 8: How It Works -->
+    <div class="slide">
+        <h2>How It Works</h2>
+        <div class="grid-3">
+            <div class="grid-item">
+                <h4 style="text-align: center; font-size: 2rem; margin-bottom: 1rem;">1️⃣</h4>
+                <h4 style="text-align: center;">Deploy Anywhere</h4>
+                <p>Docker Compose in 5 minutes. Bare metal installer for air-gapped networks. Your infrastructure. No vendor dependencies.</p>
+            </div>
+            <div class="grid-item">
+                <h4 style="text-align: center; font-size: 2rem; margin-bottom: 1rem;">2️⃣</h4>
+                <h4 style="text-align: center;">Enter Risks Quickly</h4>
+                <p>Intuitive form captures 32 fields. Auto-calculate scores. Align to frameworks automatically. Attach evidence in seconds.</p>
+            </div>
+            <div class="grid-item">
+                <h4 style="text-align: center; font-size: 2rem; margin-bottom: 1rem;">3️⃣</h4>
+                <h4 style="text-align: center;">Monitor & Audit</h4>
+                <p>Real-time dashboards, immutable audit trail, Excel export for compliance. Schedule reviews and track progress.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Technical Highlights -->
+    <div class="slide slide-alt">
+        <h2>Technical Highlights</h2>
+        <ul class="feature-list">
+            <li><strong>Secure by Default:</strong> Bcrypt (cost 12), JWT with rotating refresh tokens, HTTP-only cookies, rate limiting, CSP headers</li>
+            <li><strong>Audit-Ready:</strong> Immutable log for all writes. Soft deletes preserve history. Full versioning on all risks.</li>
+            <li><strong>Fast Deployment:</strong> Docker Compose (5-minute setup). Bare metal for air-gapped networks. Zero external dependencies.</li>
+            <li><strong>Enterprise Features:</strong> SAML SSO, OAuth2, local auth. Role-based access control. MFA support (future).</li>
+            <li><strong>Data Privacy:</strong> Self-hosted means data never leaves your infrastructure. Evidence files stored outside webroot.</li>
+            <li><strong>Scalable:</strong> Built on Node.js + PostgreSQL. Handles 10,000+ risks. Multi-tenant scaling ready (roadmap).</li>
+        </ul>
+    </div>
+
+    <!-- Slide 10: Product Status -->
+    <div class="slide">
+        <h2>Product Status</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Status</th>
+                    <th>Features</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Complete </strong></td>
+                    <td>Risk CRUD, Dashboard & charts, Evidence collection, Excel export, Local auth, OAuth2/SAML SSO, Audit trail, Docker, Bare metal installer</td>
+                </tr>
+                <tr>
+                    <td><strong>Planned </strong></td>
+                    <td>Email notifications, Risk review workflows, Multi-tenant support, API documentation, Mobile application</td>
+                </tr>
+            </tbody>
+        </table>
+        <p style="margin-top: 2rem; color: #6b7280; font-style: italic;"><strong>Production-ready for self-hosted deployments.</strong> Active development based on customer feedback.</p>
+    </div>
+
+    <!-- Slide 11: Go-To-Market -->
+    <div class="slide slide-alt">
+        <h2>Go-To-Market Strategy</h2>
+        <ul class="feature-list">
+            <li><strong>Landing Site:</strong> Single-source hub highlighting problem → solution → proof → CTA.</li>
+            <li><strong>Live Demo First:</strong> Prospects explore risk-free. No gatekeeping. Builds confidence before commitment.</li>
+            <li><strong>LinkedIn:</strong> Thought leadership + awareness campaigns to IT managers, CISOs, compliance officers.</li>
+            <li><strong>Communities:</strong> Reddit (r/msp, r/sysadmin), Slack (IT/MSP/DevSecOps), genuine participation.</li>
+            <li><strong>Content & SEO:</strong> Blog posts on migration guides, risk templates, compliance checklists.</li>
+            <li><strong>Partnerships:</strong> MSP platforms, IT consultancies, compliance software reviewers (G2, Capterra).</li>
+        </ul>
+    </div>
+
+    <!-- Slide 12: Closing -->
+    <div class="slide slide-title">
+        <div style="text-align: center;">
+            <h1>Let's Build Better Risk Management</h1>
+            <p style="margin-top: 2rem; font-size: 1.2rem; color: #cbd5e1;">Production-grade compliance. Complete control. Built for IT teams that demand better than spreadsheets.</p>
+        </div>
+        <div style="text-align: center;">
+            <div style="margin-bottom: 1.5rem;">
+                <p style="color: #9ca3af; margin-bottom: 0.5rem;"><strong>Explore:</strong></p>
+                <p style="color: #3b82f6; font-weight: 600;"> https://risks-demo.jermsmit.com/</p>
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+                <p style="color: #9ca3af; margin-bottom: 0.5rem;"><strong>Connect:</strong></p>
+                <p style="color: #3b82f6; font-weight: 600;"> https://calendly.com/jermalsmith</p>
+            </div>
+            <div>
+                <p style="color: #9ca3af; margin-bottom: 0.5rem;"><strong>Email:</strong></p>
+                <p style="color: #3b82f6; font-weight: 600;"> jsmith@jermsmit.com</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="slide-counter">
+        <span id="current">1</span> / <span id="total">12</span>
+    </div>
+
+    <div class="keyboard-hint">
+        ← → arrows or click buttons
+    </div>
+
+    <div class="controls">
+        <button id="prev" onclick="previousSlide()">← Previous</button>
+        <button id="next" onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('total').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[n].classList.add('active');
+
+            document.getElementById('current').textContent = n + 1;
+            document.getElementById('prev').disabled = n === 0;
+            document.getElementById('next').disabled = n === totalSlides - 1;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
