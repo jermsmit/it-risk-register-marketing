@@ -25,7 +25,6 @@ How to use these materials, go-to-market strategy, and key messaging.
 
 - **Live Demo:** https://risks-demo.jermsmit.com/
 - **Schedule a Call:** https://calendly.com/jermalsmith
-- **Email:** jermsmit@gmail.com
 
 ---
 
